@@ -3,71 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APS DV Prakash - Live Portal</title>
+<title>Live Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{
-  font-family:'APS-Prakash';
-  src:url('https://cdn.statically.io/gh/dtsrtmtd-cpu/my-font/main/font.ttf') format('truetype');
-  font-display:swap;
-}
 *{box-sizing:border-box}
-body{margin:0;background:#0f172a;color:white;font-family:'APS-Prakash',sans-serif}
+body{margin:0;background:#0f172a;color:white;font-family:'Noto Sans Devanagari',sans-serif}
 header{background:#1e293b;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
 header h1{margin:0;font-size:26px;color:#facc15}
 header p{margin:4px 0 0;color:#cbd5e1;font-size:14px}
 .controls{padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-input{padding:10px 12px;border-radius:10px;border:0;width:280px;font-family:'APS-Prakash';font-size:18px}
-button{padding:10px 16px;border-radius:10px;border:0;background:#facc15;font-weight:bold;cursor:pointer;font-family:'APS-Prakash';font-size:18px}
-#status{text-align:center;color:#facc15;font-size:18px;padding:6px}
-table{width:96%;margin:10px auto 30px;border-collapse:collapse;background:white;color:black;border-radius:12px;overflow:hidden;font-size:20px}
-th{background:#1e293b;color:#facc15;padding:10px;text-align:left}
+input,select{padding:10px 12px;border-radius:10px;border:0;font-family:'Noto Sans Devanagari';font-size:16px}
+input{width:260px}
+button{padding:10px 16px;border-radius:10px;border:0;background:#facc15;font-weight:bold;cursor:pointer;font-family:'Noto Sans Devanagari';font-size:16px}
+#status{text-align:center;color:#facc15;font-size:16px;padding:6px}
+.table-wrap{overflow-x:auto;padding:0 10px 30px}
+table{width:100%;min-width:700px;border-collapse:collapse;background:white;color:black;border-radius:12px;overflow:hidden;font-size:16px}
+th{background:#1e293b;color:#facc15;padding:10px;text-align:left;cursor:pointer;white-space:nowrap}
 td{padding:9px 10px;border-bottom:1px solid #e2e8f0}
 tr:nth-child(even) td{background:#f8fafc}
 </style>
 </head>
 <body>
 <header>
-  <h1>APS DV Prakash - Live Portal</h1>
+  <h1>Live Portal</h1>
   <p>Google Sheet Madhun Live Data</p>
 </header>
 
 <div class="controls">
-  <input id="search" placeholder="Saodha... / Nav Saodha..." onkeyup="filterTable()">
-  <button onclick="loadData()">Refresh</button>
+  <input id="search" placeholder="शोधा... नाव / गाव / केस नंबर..." onkeyup="render()">
+  <select id="sortCol" onchange="render()"></select>
+  <button onclick="toggleOrder()">⇅ A-Z / Z-A</button>
+  <button onclick="loadData()">↻ Refresh</button>
 </div>
 <div id="status">Loading...</div>
-<div id="tableBox"></div>
+<div class="table-wrap"><div id="tableBox"></div></div>
 
 <script>
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQk_QVl_TZMWf9K5Rebtw5JmbUlw3_6mhlcqO4_b_82fUoUg1iX4zZUYGeuzDtNH4kBkXocysqw4n2H/pub?output=csv";
+let allRows=[], headers=[], sortIndex=0, asc=true;
 
-async function loadData(){
-  document.getElementById('status').innerText = "Loading...";
-  try{
-    const res = await fetch(SHEET_URL + "&t=" + Date.now());
-    const text = await res.text();
-    const rows = text.trim().split("\n").map(r => r.split(","));
-    let html = "<table><tr>";
-    rows[0].forEach(h => html += "<th>" + h + "</th>");
-    html += "</tr>";
-    for(let i=1;i<rows.length;i++){
-      html += "<tr>";
-      rows[i].forEach(c => html += "<td>" + c + "</td>");
-      html += "</tr>";
-    }
-    html += "</table>";
-    document.getElementById('tableBox').innerHTML = html;
-    document.getElementById('status').innerText = "Total Rows: " + (rows.length-1);
-  }catch(e){
-    document.getElementById('status').innerText = "Error! Sheet Link Chukla Aahe.";
+function parseCSV(t){
+  const rows=[]; let row=[], cur='', inQ=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(c=='"'){ if(inQ && t[i+1]=='"'){cur+='"';i++;} else inQ=!inQ; }
+    else if(c==',' && !inQ){row.push(cur);cur='';}
+    else if(c=='\n' && !inQ){row.push(cur);rows.push(row);row=[];cur='';}
+    else if(c!='\r') cur+=c;
   }
+  if(cur!==''||row.length) {row.push(cur);rows.push(row);}
+  return rows;
 }
-function filterTable(){
-  const q = document.getElementById('search').value.toLowerCase();
-  document.querySelectorAll("table tr").forEach((tr,i)=>{
-    if(i===0) return;
-    tr.style.display = tr.innerText.toLowerCase().includes(q) ? "" : "none";
+async function loadData(){
+  document.getElementById('status').innerText="Loading...";
+  try{
+    const res=await fetch(SHEET_URL+"&t="+Date.now());
+    const text=await res.text();
+    const rows=parseCSV(text.trim());
+    headers=rows[0]; allRows=rows.slice(1);
+    const sel=document.getElementById('sortCol');
+    sel.innerHTML=headers.map((h,i)=>`<option value="${i}">${h} ने Sort</option>`).join('');
+    render();
+  }catch(e){ document.getElementById('status').innerText="Error! Sheet Link Chukla Aahe."; }
+}
+function toggleOrder(){ asc=!asc; render(); }
+function render(){
+  const q=document.getElementById('search').value.toLowerCase();
+  sortIndex=parseInt(document.getElementById('sortCol').value||0);
+  let data=allRows.filter(r=>r.join(' ').toLowerCase().includes(q));
+  data.sort((a,b)=>{
+    const x=(a[sortIndex]||''), y=(b[sortIndex]||'');
+    return asc ? x.localeCompare(y,'mr') : y.localeCompare(x,'mr');
   });
+  let html="<table><tr>"+headers.map(h=>"<th>"+h+"</th>").join('')+"</tr>";
+  data.forEach(r=>{ html+="<tr>"+r.map(c=>"<td>"+c+"</td>").join('')+"</tr>"; });
+  html+="</table>";
+  document.getElementById('tableBox').innerHTML=html;
+  document.getElementById('status').innerText="Total Rows: "+data.length+" / "+allRows.length;
 }
 loadData();
 </script>
