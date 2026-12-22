@@ -11,6 +11,9 @@ body{margin:0;background:#0f172a;color:white;font-family:'Noto Sans Devanagari',
 header{background:#1e293b;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
 header h1{margin:0;font-size:26px;color:#facc15}
 header p{margin:4px 0 0;color:#cbd5e1;font-size:14px}
+.tabs{padding:12px 10px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tab{padding:10px 18px;border-radius:20px;border:0;background:#334155;color:white;font-weight:bold;cursor:pointer;font-family:'Noto Sans Devanagari';font-size:16px}
+.tab.active{background:#facc15;color:black}
 .controls{padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 input,select{padding:10px 12px;border-radius:10px;border:0;font-family:'Noto Sans Devanagari';font-size:16px}
 input{width:260px}
@@ -18,17 +21,15 @@ button{padding:10px 16px;border-radius:10px;border:0;background:#facc15;font-wei
 #status{text-align:center;color:#facc15;font-size:16px;padding:6px}
 .table-wrap{overflow-x:auto;padding:0 10px 30px}
 table{width:100%;min-width:700px;border-collapse:collapse;background:white;color:black;border-radius:12px;overflow:hidden;font-size:16px}
-th{background:#1e293b;color:#facc15;padding:10px;text-align:left;cursor:pointer;white-space:nowrap}
+th{background:#1e293b;color:#facc15;padding:10px;text-align:left;white-space:nowrap}
 td{padding:9px 10px;border-bottom:1px solid #e2e8f0}
 tr:nth-child(even) td{background:#f8fafc}
 </style>
 </head>
 <body>
-<header>
-  <h1>Live Portal</h1>
-  <p>Google Sheet Madhun Live Data</p>
-</header>
+<header><h1>Live Portal</h1><p>Google Sheet Madhun Live Data</p></header>
 
+<div class="tabs" id="tabs"></div>
 <div class="controls">
   <input id="search" placeholder="शोधा... नाव / गाव / केस नंबर..." onkeyup="render()">
   <select id="sortCol" onchange="render()"></select>
@@ -39,49 +40,58 @@ tr:nth-child(even) td{background:#f8fafc}
 <div class="table-wrap"><div id="tableBox"></div></div>
 
 <script>
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQk_QVl_TZMWf9K5Rebtw5JmbUlw3_6mhlcqO4_b_82fUoUg1iX4zZUYGeuzDtNH4kBkXocysqw4n2H/pub?output=csv";
-let allRows=[], headers=[], sortIndex=0, asc=true;
+const BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQk_QVl_TZMWf9K5Rebtw5JmbUlw3_6mhlcqO4_b_82fUoUg1iX4zZUYGeuzDtNH4kBkXocysqw4n2H/pub?gid=";
+const SHEETS = [
+  {name:"DTS COND", gid:"0"},
+  {name:"DTS DRIVER", gid:"1808543848"},
+  // Bakiche gid milale ki ithe add karayche
+  // {name:"DTO-driver", gid:"TUMCHA_GID"},
+  // {name:"DPO", gid:"TUMCHA_GID"},
+  // {name:"DTO Cond", gid:"TUMCHA_GID"},
+  // {name:"DC", gid:"TUMCHA_GID"},
+];
+let allRows=[], headers=[], sortIndex=0, asc=true, current=0;
 
+function buildTabs(){
+  document.getElementById('tabs').innerHTML = SHEETS.map((s,i)=>`<button class="tab ${i===current?'active':''}" onclick="switchTab(${i})">${s.name}</button>`).join('');
+}
+function switchTab(i){ current=i; buildTabs(); loadData(); }
 function parseCSV(t){
   const rows=[]; let row=[], cur='', inQ=false;
-  for(let i=0;i<t.length;i++){
-    const c=t[i];
+  for(let i=0;i<t.length;i++){ const c=t[i];
     if(c=='"'){ if(inQ && t[i+1]=='"'){cur+='"';i++;} else inQ=!inQ; }
     else if(c==',' && !inQ){row.push(cur);cur='';}
     else if(c=='\n' && !inQ){row.push(cur);rows.push(row);row=[];cur='';}
     else if(c!='\r') cur+=c;
   }
-  if(cur!==''||row.length) {row.push(cur);rows.push(row);}
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
   return rows;
 }
 async function loadData(){
-  document.getElementById('status').innerText="Loading...";
+  document.getElementById('status').innerText="Loading... "+SHEETS[current].name;
   try{
-    const res=await fetch(SHEET_URL+"&t="+Date.now());
+    const url = BASE + SHEETS[current].gid + "&single=true&output=csv&t="+Date.now();
+    const res=await fetch(url);
     const text=await res.text();
     const rows=parseCSV(text.trim());
     headers=rows[0]; allRows=rows.slice(1);
-    const sel=document.getElementById('sortCol');
-    sel.innerHTML=headers.map((h,i)=>`<option value="${i}">${h} ने Sort</option>`).join('');
+    document.getElementById('sortCol').innerHTML=headers.map((h,i)=>`<option value="${i}">${h} ने Sort</option>`).join('');
     render();
-  }catch(e){ document.getElementById('status').innerText="Error! Sheet Link Chukla Aahe."; }
+  }catch(e){ document.getElementById('status').innerText="Error!"; }
 }
 function toggleOrder(){ asc=!asc; render(); }
 function render(){
   const q=document.getElementById('search').value.toLowerCase();
   sortIndex=parseInt(document.getElementById('sortCol').value||0);
   let data=allRows.filter(r=>r.join(' ').toLowerCase().includes(q));
-  data.sort((a,b)=>{
-    const x=(a[sortIndex]||''), y=(b[sortIndex]||'');
-    return asc ? x.localeCompare(y,'mr') : y.localeCompare(x,'mr');
-  });
+  data.sort((a,b)=>{ const x=(a[sortIndex]||''), y=(b[sortIndex]||''); return asc? x.localeCompare(y,'mr') : y.localeCompare(x,'mr'); });
   let html="<table><tr>"+headers.map(h=>"<th>"+h+"</th>").join('')+"</tr>";
   data.forEach(r=>{ html+="<tr>"+r.map(c=>"<td>"+c+"</td>").join('')+"</tr>"; });
   html+="</table>";
   document.getElementById('tableBox').innerHTML=html;
-  document.getElementById('status').innerText="Total Rows: "+data.length+" / "+allRows.length;
+  document.getElementById('status').innerText=SHEETS[current].name+" - Total Rows: "+data.length+" / "+allRows.length;
 }
-loadData();
+buildTabs(); loadData();
 </script>
 </body>
 </html>
