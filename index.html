@@ -11,6 +11,9 @@ body{margin:0; background:#FFF3E0; padding:10px;}
 .welcome h2{color:#B71C1C; margin:5px 0; font-size:22px;}
 .welcome p{font-weight:bold; color:#333; margin:5px 0; font-size:15px;}
 .welcome span{color:#1A237E; font-size:13px;}
+.filter-bar{display:flex; gap:8px; margin:12px 0;}
+.filter-btn{flex:1; padding:12px 5px; border:2px solid #1A237E; background:#fff; color:#1A237E; border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer;}
+.filter-btn.active{background:#1A237E; color:#fff;}
 .search-box{width:100%; padding:13px; font-size:16px; border:2px solid #1A237E; border-radius:10px; outline:none; background:#fff;}
 .table-box{overflow-x:auto; background:#fff; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.12); border:1px solid #e0e0e0; margin-top:12px;}
 .clean-table{width:100%; border-collapse:collapse; font-size:14px; min-width:750px;}
@@ -30,34 +33,55 @@ body{margin:0; background:#FFF3E0; padding:10px;}
 <span>डिफॉल्ट विभाग - माहिती पोर्टल</span>
 </div>
 
+<div class="filter-bar">
+<button class="filter-btn active" onclick="setFilter('all',this)">सर्व</button>
+<button class="filter-btn" onclick="setFilter('cond',this)">DTS Cond</button>
+<button class="filter-btn" onclick="setFilter('driver',this)">DTS Driver</button>
+</div>
+
 <input id="searchBox" class="search-box" placeholder="नाव / महिना / वर्ष / रक्कम शोधा..." oninput="doSearch()">
 
 <div id="output"><div class="loading">Data Load Hotoy... Thamba...</div></div>
 
 <script>
 var CSV_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv";
-
-function convertDigits(s){ return [s, s]; }
+var currentFilter = 'all';
+var allRows = [];
 
 async function loadData(){
   try{
     var res = await fetch(CSV_URL);
     var text = await res.text();
     var rows = text.split("\n").map(r=>r.split(","));
+    allRows = rows;
     renderTable(rows);
   }catch(e){
-    document.getElementById('output').innerHTML = "<div class='loading'>Data Load Zala Nahi - Sheet Public Aahe Ka Check Kara</div>";
+    document.getElementById('output').innerHTML = "<div class='loading'>Data Load Zala Nahi</div>";
   }
+}
+
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('searchBox').value = '';
+  renderTable(allRows);
 }
 
 function renderTable(rows){
   let html = "<div class='table-box'><table class='clean-table'><thead><tr><th>अ.क्र.</th><th style='text-align:left;'>नाव</th><th>महिना</th><th>वर्ष</th><th>डिफॉल्ट नं</th><th>रक्कम</th><th>सदर</th><th>आदेशाची प्रत</th></tr></thead><tbody id='tableBody'>";
-  rows.slice(4,104).forEach((r,i)=>{
+  let count = 0;
+  rows.slice(4,500).forEach((r)=>{
     let c = r.map(x=>String(x||'').replace(/\"/g,'').trim());
     if(!c[0]) return;
-    html += "<tr><td>"+(i+1)+"</td><td class='name-col'>"+c[0]+"</td><td>"+(c[1]||'')+"</td><td>"+(c[2]||'')+"</td><td>"+(c[3]||'')+"</td><td><b>₹ "+(c[4]||'')+"</b></td><td>"+(c[5]||'')+"</td><td><a class='btn-view' href='"+(c[6]||'#')+"' target='_blank'>📄 बघा</a></td></tr>";
+    let fullText = c.join(' ').toLowerCase();
+    if(currentFilter==='cond' && !fullText.includes('cond') && !fullText.includes('वाहक') && !fullText.includes('conductor')) return;
+    if(currentFilter==='driver' && !fullText.includes('driver') && !fullText.includes('चालक')) return;
+    count++;
+    html += "<tr><td>"+count+"</td><td class='name-col'>"+c[0]+"</td><td>"+(c[1]||'')+"</td><td>"+(c[2]||'')+"</td><td>"+(c[3]||'')+"</td><td><b>₹ "+(c[4]||'')+"</b></td><td>"+(c[5]||'')+"</td><td><a class='btn-view' href='"+(c[6]||'#')+"' target='_blank'>📄 बघा</a></td></tr>";
   });
   html += "</tbody></table></div>";
+  if(count===0) html = "<div class='loading'>या विभागात Data नाही</div>";
   document.getElementById('output').innerHTML = html;
 }
 
