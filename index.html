@@ -3,95 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Portal</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<title>MSRTC Default Section</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D32F2F">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0f172a;color:white;font-family:'Noto Sans Devanagari',sans-serif}
-header{background:#1e293b;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:26px;color:#facc15}
-header p{margin:4px 0 0;color:#cbd5e1;font-size:14px}
-.tabs{padding:12px 10px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.tab{padding:10px 18px;border-radius:20px;border:0;background:#334155;color:white;font-weight:bold;cursor:pointer;font-family:'Noto Sans Devanagari';font-size:16px}
-.tab.active{background:#facc15;color:black}
-.controls{padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-input,select{padding:10px 12px;border-radius:10px;border:0;font-family:'Noto Sans Devanagari';font-size:16px}
-input{width:260px}
-button{padding:10px 16px;border-radius:10px;border:0;background:#facc15;font-weight:bold;cursor:pointer;font-family:'Noto Sans Devanagari';font-size:16px}
-#status{text-align:center;color:#facc15;font-size:16px;padding:6px}
-.table-wrap{overflow-x:auto;padding:0 10px 30px}
-table{width:100%;min-width:700px;border-collapse:collapse;background:white;color:black;border-radius:12px;overflow:hidden;font-size:16px}
-th{background:#1e293b;color:#facc15;padding:10px;text-align:left;white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid #e2e8f0}
-tr:nth-child(even) td{background:#f8fafc}
+body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:90px}
+.top-head{background:#D32F2F;color:white;padding:16px;text-align:center}
+.top-head h2{margin:0;font-size:18px}
+.top-head p{margin:4px 0 0;font-size:13px;opacity:.9}
+.opt{background:white;border:2px solid #ddd;border-radius:12px;padding:16px;margin:10px 15px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.opt h3{margin:0}
+.card{background:white;margin:10px 15px;padding:12px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+@keyframes leftToRight{ from{ left:-120px; } to{ left:110%; } }
+@keyframes rightToLeft{ from{ right:-120px; } to{ right:110%; } }
+.bus-row{ position:absolute; width:100%; height:55px; }
+.bus{ position:absolute; font-size:48px; }
 </style>
 </head>
 <body>
-<header><h1>Live Portal</h1><p>Google Sheet Madhun Live Data</p></header>
 
-<div class="tabs" id="tabs"></div>
-<div class="controls">
-  <input id="search" placeholder="शोधा... नाव / गाव / केस नंबर..." onkeyup="render()">
-  <select id="sortCol" onchange="render()"></select>
-  <button onclick="toggleOrder()">⇅ A-Z / Z-A</button>
-  <button onclick="loadData()">↻ Refresh</button>
+<!-- OPENING - BUS SAMORA SAMOR -->
+<div id="welcome-screen" style="position:fixed; inset:0; background:#D32F2F; overflow:hidden; z-index:9999;">
+  <div class="bus-row" style="top:8%;"><div class="bus" style="animation:leftToRight 2.5s linear infinite;">🚌</div><div class="bus" style="animation:leftToRight 2.5s linear infinite; animation-delay:1.2s;">🚌</div></div>
+  <div class="bus-row" style="top:22%;"><div class="bus" style="animation:rightToLeft 2.8s linear infinite;">🚌</div><div class="bus" style="animation:rightToLeft 2.8s linear infinite; animation-delay:1.4s;">🚌</div></div>
+  <div class="bus-row" style="top:36%;"><div class="bus" style="animation:leftToRight 2.2s linear infinite;">🚌</div><div class="bus" style="animation:leftToRight 2.2s linear infinite; animation-delay:1s;">🚌</div></div>
+  <div class="bus-row" style="top:50%;"><div class="bus" style="animation:rightToLeft 2.6s linear infinite;">🚌</div><div class="bus" style="animation:rightToLeft 2.6s linear infinite; animation-delay:1.3s;">🚌</div></div>
+  <div class="bus-row" style="top:64%;"><div class="bus" style="animation:leftToRight 2.4s linear infinite;">🚌</div><div class="bus" style="animation:leftToRight 2.4s linear infinite; animation-delay:0.7s;">🚌</div></div>
+  <div class="bus-row" style="top:78%;"><div class="bus" style="animation:rightToLeft 2.3s linear infinite;">🚌</div><div class="bus" style="animation:rightToLeft 2.3s linear infinite; animation-delay:1.1s;">🚌</div></div>
+  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.65); padding:20px; border-radius:15px; text-align:center; width:88%; border:2px solid white;">
+    <p style="color:#FFCDD2; font-size:13px; margin:0; letter-spacing:2px;">MSRTC • RATNAGIRI</p>
+    <h1 style="color:white; font-size:24px; line-height:1.4; margin:12px 0;">आपले विभागीय अपराध शाखेत<br>स्वागत आहे</h1>
+    <div style="width:60px; height:3px; background:white; margin:12px auto;"></div>
+    <p style="color:white; font-size:15px; line-height:1.6; margin:0;">विभागीय वाहतूक अधिक्षक<br>राज्य मार्ग परिवहन रत्नागिरी विभाग</p>
+  </div>
 </div>
-<div id="status">Loading...</div>
-<div class="table-wrap"><div id="tableBox"></div></div>
+
+<div class="top-head"><h2>MSRTC Default Section</h2><p>रत्नागिरी विभाग - Live Portal</p></div>
+
+<!-- 7 OPTION -->
+<div id="pending-section" style="padding:5px 0;">
+  <h2 style="text-align:center;color:#D32F2F;">⏳ Pending Cases</h2>
+  <p style="text-align:center;color:#666;font-size:14px;">Kuthla Vibhag baghaycha te nivda</p>
+  <div class="opt" onclick="showList('conductor')"><h3 style="color:#D32F2F;">🎫 DTS CONDUCTOR</h3></div>
+  <div class="opt" onclick="showList('driver')"><h3 style="color:#1976D2;">🚌 DTS DRIVER</h3></div>
+  <div class="opt" onclick="showList('dto-driver')"><h3 style="color:#388E3C;">🚍 DTO DRIVER</h3></div>
+  <div class="opt" onclick="showList('dpo')"><h3 style="color:#F57C00;">📋 DPO</h3></div>
+  <div class="opt" onclick="showList('dto-cond')"><h3 style="color:#7B1FA2;">🎫 DTO CONDUCTOR</h3></div>
+  <div class="opt" onclick="showList('dc')"><h3 style="color:#455A64;">👮 DC</h3></div>
+  <div class="opt" onclick="showList('admin')"><h3 style="color:#0097A7;">⚙️ ADMIN</h3></div>
+</div>
+
+<div id="list"></div>
+<div id="status" style="text-align:center;color:#666;font-size:13px;padding:10px;"></div>
+
+<!-- KHALCHA BUTTON -->
+<div style="position:fixed;bottom:0;left:0;width:100%;background:white;padding:12px 15px 15px;box-shadow:0 -2px 10px rgba(0,0,0,0.15);z-index:1000;">
+  <a href="#pending-section" onclick="document.getElementById('pending-section').scrollIntoView({behavior:'smooth'})" style="display:block;background:#D32F2F;color:white;text-decoration:none;text-align:center;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;">Pending cases pahnyasathi yethe click kara 👇</a>
+</div>
 
 <script>
-const BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQk_QVl_TZMWf9K5Rebtw5JmbUlw3_6mhlcqO4_b_82fUoUg1iX4zZUYGeuzDtNH4kBkXocysqw4n2H/pub?gid=";
-const SHEETS = [
-  {name:"DTS COND", gid:"0"},
-  {name:"DTS DRIVER", gid:"1808543848"},
-  // Bakiche gid milale ki ithe add karayche
-  // {name:"DTO-driver", gid:"TUMCHA_GID"},
-  // {name:"DPO", gid:"TUMCHA_GID"},
-  // {name:"DTO Cond", gid:"TUMCHA_GID"},
-  // {name:"DC", gid:"TUMCHA_GID"},
-];
-let allRows=[], headers=[], sortIndex=0, asc=true, current=0;
-
-function buildTabs(){
-  document.getElementById('tabs').innerHTML = SHEETS.map((s,i)=>`<button class="tab ${i===current?'active':''}" onclick="switchTab(${i})">${s.name}</button>`).join('');
-}
-function switchTab(i){ current=i; buildTabs(); loadData(); }
-function parseCSV(t){
-  const rows=[]; let row=[], cur='', inQ=false;
-  for(let i=0;i<t.length;i++){ const c=t[i];
-    if(c=='"'){ if(inQ && t[i+1]=='"'){cur+='"';i++;} else inQ=!inQ; }
-    else if(c==',' && !inQ){row.push(cur);cur='';}
-    else if(c=='\n' && !inQ){row.push(cur);rows.push(row);row=[];cur='';}
-    else if(c!='\r') cur+=c;
-  }
-  if(cur!==''||row.length){row.push(cur);rows.push(row);}
-  return rows;
-}
-async function loadData(){
-  document.getElementById('status').innerText="Loading... "+SHEETS[current].name;
+setTimeout(function(){ document.getElementById('welcome-screen').style.display='none'; }, 5000);
+const SHEET_ID = "TUJHA-KALCHA-SHEET-ID-ITHE";
+async function showList(type){
+  let sheetName = "";
+  if(type==='conductor') sheetName="DTS COND";
+  if(type==='driver') sheetName="DTS DRIVER";
+  if(type==='dto-driver') sheetName="DTO-driver";
+  if(type==='dpo') sheetName="DPO";
+  if(type==='dto-cond') sheetName="DTO Cond";
+  if(type==='dc') sheetName="DC";
+  if(type==='admin') sheetName="Admin -other -ws";
+  document.getElementById('status').innerText = sheetName + " Loading...";
+  document.getElementById('list').innerHTML = "";
   try{
-    const url = BASE + SHEETS[current].gid + "&single=true&output=csv&t="+Date.now();
-    const res=await fetch(url);
-    const text=await res.text();
-    const rows=parseCSV(text.trim());
-    headers=rows[0]; allRows=rows.slice(1);
-    document.getElementById('sortCol').innerHTML=headers.map((h,i)=>`<option value="${i}">${h} ने Sort</option>`).join('');
-    render();
-  }catch(e){ document.getElementById('status').innerText="Error!"; }
+    const url = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(sheetName);
+    const res = await fetch(url);
+    const text = await res.text();
+    const rows = text.split("\n").map(r=>r.split(","));
+    let html = "<h3 style='text-align:center;color:#D32F2F;'>"+sheetName+" - Total: "+(rows.length-4)+"</h3>";
+    rows.slice(4,104).forEach(r=>{
+      html += "<div class='card'><b>"+(r[1]||'')+" "+(r[2]||'')+"</b><div style='font-size:12px;color:#666;margin-top:4px;'>"+r.slice(3,9).join(' | ')+"</div></div>";
+    });
+    document.getElementById('list').innerHTML = html;
+    document.getElementById('status').innerText = sheetName + " - Purn Zala";
+    document.getElementById('list').scrollIntoView({behavior:'smooth'});
+  }catch(e){ document.getElementById('status').innerText = "Sheet ID chukicha / Publish nahi zala"; }
 }
-function toggleOrder(){ asc=!asc; render(); }
-function render(){
-  const q=document.getElementById('search').value.toLowerCase();
-  sortIndex=parseInt(document.getElementById('sortCol').value||0);
-  let data=allRows.filter(r=>r.join(' ').toLowerCase().includes(q));
-  data.sort((a,b)=>{ const x=(a[sortIndex]||''), y=(b[sortIndex]||''); return asc? x.localeCompare(y,'mr') : y.localeCompare(x,'mr'); });
-  let html="<table><tr>"+headers.map(h=>"<th>"+h+"</th>").join('')+"</tr>";
-  data.forEach(r=>{ html+="<tr>"+r.map(c=>"<td>"+c+"</td>").join('')+"</tr>"; });
-  html+="</table>";
-  document.getElementById('tableBox').innerHTML=html;
-  document.getElementById('status').innerText=SHEETS[current].name+" - Total Rows: "+data.length+" / "+allRows.length;
-}
-buildTabs(); loadData();
 </script>
 </body>
 </html>
