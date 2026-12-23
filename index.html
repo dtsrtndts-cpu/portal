@@ -11,7 +11,6 @@
 body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:90px}
 .top-head{background:#D32F2F;color:white;padding:16px;text-align:center}
 .top-head h2{margin:0;font-size:18px}
-.top-head p{margin:4px 0 0;font-size:13px;opacity:.9}
 .opt{background:white;border:2px solid #ddd;border-radius:12px;padding:16px;margin:10px 15px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
 .opt h3{margin:0}
 .card{background:white;margin:10px 15px;padding:12px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,0.1)}
@@ -23,7 +22,6 @@ body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:90px}
 </head>
 <body>
 
-<!-- OPENING - CLICK KELI KI JANAR - 3 SEC -->
 <div id="welcome-screen" onclick="this.style.display='none'" style="position:fixed; inset:0; background:#D32F2F; overflow:hidden; z-index:9999; cursor:pointer;">
   <div class="bus-row" style="top:5%;"><img src="bus1.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:leftToRight 2s linear infinite;"><div style="position:absolute;left:0;animation:leftToRight 2s linear infinite;font-size:45px;">🚌</div></div>
   <div class="bus-row" style="top:20%;"><img src="bus2.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:rightToLeft 2.2s linear infinite;"><div style="position:absolute;right:0;animation:rightToLeft 2.2s linear infinite;font-size:45px;">🚌</div></div>
@@ -54,6 +52,12 @@ body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:90px}
   <div class="opt" onclick="showList('admin')"><h3 style="color:#0097A7;">⚙️ ADMIN</h3></div>
 </div>
 
+<!-- SEARCH BOX - ITHHE AAHE -->
+<div style="margin:10px 15px;">
+  <input id="searchBox" onkeyup="doSearch()" placeholder="🔍 Nav / Number ne Search kara..." style="width:100%; padding:14px; border:2px solid #D32F2F; border-radius:12px; font-size:16px; outline:none;">
+  <p style="text-align:center; font-size:12px; color:#888; margin:5px 0 0;">Aadhi ek Vibhag nivda - mag Search kara</p>
+</div>
+
 <div id="list"></div>
 <div id="status" style="text-align:center;color:#666;font-size:13px;padding:10px;"></div>
 
@@ -62,7 +66,6 @@ body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:90px}
 </div>
 
 <script>
-// 3 SEC NANTER AUTO JAIL - 100% CHALNAR
 setTimeout(function(){ var w=document.getElementById('welcome-screen'); if(w) w.style.display='none'; }, 3000);
 const SHEET_ID = "1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY";
 async function showList(type){
@@ -89,6 +92,14 @@ async function showList(type){
     document.getElementById('status').innerText = sheetName + " - Purn Zala";
     document.getElementById('list').scrollIntoView({behavior:'smooth'});
   }catch(e){ document.getElementById('status').innerText = "Sheet ID chukicha / Publish nahi zala"; }
+}
+function doSearch(){
+  var q = document.getElementById('searchBox').value.toLowerCase();
+  var cards = document.querySelectorAll('.card');
+  cards.forEach(function(c){
+    if(c.innerText.toLowerCase().includes(q)) c.style.display='block';
+    else c.style.display='none';
+  });
 }
 </script>
 </body>
