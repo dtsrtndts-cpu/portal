@@ -22,28 +22,38 @@ body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:90px}
 </head>
 <body>
 
-<div id="welcome-screen" onclick="this.style.display='none'" style="position:fixed; inset:0; background:#D32F2F; overflow:hidden; z-index:9999; cursor:pointer;">
-  <div style="position:absolute; top:0; left:0; width:100%; height:100%; overflow:hidden;">
-<div style="position:absolute; top:50%; width:100%; border-top:3px dashed yellow;"></div>
-<div style="position:absolute; bottom:20px; left:-320px; animation:runLal 6s linear infinite;">
-<svg width="280" height="85" viewBox="0 0 280 85">
-<rect x="5" y="5" width="270" height="55" rx="12" fill="#D32F2F"/>
-<rect x="5" y="38" width="270" height="22" rx="10" fill="white"/>
-<rect x="15" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
-<rect x="50" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
-<rect x="85" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
-<rect x="120" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
-<rect x="155" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
-<rect x="195" y="12" width="25" height="20" rx="3" fill="#B3E5FC"/>
-<rect x="230" y="12" width="35" height="20" rx="3" fill="#B3E5FC"/>
-<text x="140" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#D32F2F" font-family="Arial">MSRTC - LAL PARI</text>
-<g><circle cx="60" cy="65" r="13" fill="#222"/><circle cx="60" cy="65" r="5" fill="silver"/></g>
-<g><circle cx="220" cy="65" r="13" fill="#222"/><circle cx="220" cy="65" r="5" fill="silver"/></g>
+<div id="welcome-screen" onclick="this.style.display='none'" style="position:fixed; inset:0; background:#D32F2F; overflow:hidden; z-index:9999; cursor:
+   <div style="position:absolute; bottom:20px; left:-340px; animation:runBus 6s linear infinite;">
+<svg width="320" height="95" viewBox="0 0 320 95">
+<!-- Body Orange Top -->
+<rect x="5" y="8" width="310" height="58" rx="14" fill="#FF6A00" stroke="black" stroke-width="2"/>
+<!-- White Bottom with Wave -->
+<path d="M5 55 Q80 68 150 58 Q230 48 315 60 L315 62 Q315 66 310 66 L10 66 Q5 66 5 60 Z" fill="white"/>
+<!-- Yellow Swoosh -->
+<path d="M5 52 Q100 62 200 52 Q260 48 315 55 L315 58 Q200 60 5 57 Z" fill="#FFD600"/>
+<!-- Windows Dark -->
+<rect x="18" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
+<rect x="58" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
+<rect x="98" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
+<rect x="138" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
+<rect x="178" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
+<!-- Front Windshield Big -->
+<path d="M218 14 L285 14 Q305 14 308 30 L310 42 L218 42 Z" fill="#B3E5FC" stroke="black" stroke-width="1.5"/>
+<!-- MSRTC Text -->
+<text x="145" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#E65100" font-family="Arial">म. रा. मा. प. - MSRTC • E-SHIVAI</text>
+<!-- Logo Circle -->
+<circle cx="110" cy="50" r="7" fill="#FFD600" stroke="black" stroke-width="1"/>
+<!-- Wheels -->
+<g><circle cx="70" cy="72" r="14" fill="#222" stroke="white" stroke-width="1"/><circle cx="70" cy="72" r="5" fill="silver"/></g>
+<g><circle cx="250" cy="72" r="14" fill="#222" stroke="white" stroke-width="1"/><circle cx="250" cy="72" r="5" fill="silver"/></g>
+<!-- Headlight -->
+<circle cx="310" cy="58" r="4" fill="yellow" stroke="black"/>
+<!-- Number Plate -->
+<rect x="275" y="70" width="30" height="9" rx="2" fill="#FFD600" stroke="black" stroke-width="0.5"/>
+<text x="290" y="77" text-anchor="middle" font-size="6" font-weight="bold" fill="black">MH 14</text>
 </svg>
 </div>
-</div>
-<style>@keyframes runLal{from{left:-320px;}to{left:110%;}}</style>
-    <p style="color:#FFCDD2; font-size:13px; margin:0; letter-spacing:2px;">MSRTC • RATNAGIRI</p>
+<style>@keyframes runBus{from{left:-340px;}to{left:110%;}}</style> <p style="color:#FFCDD2; font-size:13px; margin:0; letter-spacing:2px;">MSRTC • RATNAGIRI</p>
     <h1 style="color:white; font-size:24px; line-height:1.4; margin:12px 0;">आपले विभागीय अपराध शाखेत<br>स्वागत आहे</h1>
     <div style="width:60px; height:3px; background:white; margin:12px auto;"></div>
     <p style="color:white; font-size:15px; line-height:1.6; margin:0;">विभागीय वाहतूक अधिक्षक<br>राज्य मार्ग परिवहन रत्नागिरी विभाग</p>
