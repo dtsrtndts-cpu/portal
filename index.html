@@ -23,13 +23,26 @@ body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:90px}
 <body>
 
 <div id="welcome-screen" onclick="this.style.display='none'" style="position:fixed; inset:0; background:#D32F2F; overflow:hidden; z-index:9999; cursor:pointer;">
-  <div class="bus-row" style="top:5%;"><img src="bus1.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:leftToRight 2s linear infinite;"><div style="position:absolute;left:0;animation:leftToRight 2s linear infinite;font-size:45px;">🚌</div></div>
-  <div class="bus-row" style="top:20%;"><img src="bus2.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:rightToLeft 2.2s linear infinite;"><div style="position:absolute;right:0;animation:rightToLeft 2.2s linear infinite;font-size:45px;">🚌</div></div>
-  <div class="bus-row" style="top:35%;"><img src="bus3.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:leftToRight 1.8s linear infinite;"><div style="position:absolute;left:0;animation:leftToRight 1.8s linear infinite;font-size:45px;">🚌</div></div>
-  <div class="bus-row" style="top:50%;"><img src="bus4.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:rightToLeft 2s linear infinite;"><div style="position:absolute;right:0;animation:rightToLeft 2s linear infinite;font-size:45px;">🚌</div></div>
-  <div class="bus-row" style="top:65%;"><img src="bus5.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:leftToRight 2.1s linear infinite;"><div style="position:absolute;left:0;animation:leftToRight 2.1s linear infinite;font-size:45px;">🚌</div></div>
-  <div class="bus-row" style="top:80%;"><img src="bus6.jpeg" onerror="this.style.display='none'" class="bus-img" style="animation:rightToLeft 1.9s linear infinite;"><div style="position:absolute;right:0;animation:rightToLeft 1.9s linear infinite;font-size:45px;">🚌</div></div>
-  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.70); padding:20px; border-radius:15px; text-align:center; width:88%; border:2px solid white;">
+  <div style="position:absolute; top:0; left:0; width:100%; height:100%; overflow:hidden;">
+<div style="position:absolute; top:50%; width:100%; border-top:3px dashed yellow;"></div>
+<div style="position:absolute; bottom:20px; left:-320px; animation:runLal 6s linear infinite;">
+<svg width="280" height="85" viewBox="0 0 280 85">
+<rect x="5" y="5" width="270" height="55" rx="12" fill="#D32F2F"/>
+<rect x="5" y="38" width="270" height="22" rx="10" fill="white"/>
+<rect x="15" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
+<rect x="50" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
+<rect x="85" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
+<rect x="120" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
+<rect x="155" y="12" width="30" height="20" rx="3" fill="#B3E5FC"/>
+<rect x="195" y="12" width="25" height="20" rx="3" fill="#B3E5FC"/>
+<rect x="230" y="12" width="35" height="20" rx="3" fill="#B3E5FC"/>
+<text x="140" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#D32F2F" font-family="Arial">MSRTC - LAL PARI</text>
+<g><circle cx="60" cy="65" r="13" fill="#222"/><circle cx="60" cy="65" r="5" fill="silver"/></g>
+<g><circle cx="220" cy="65" r="13" fill="#222"/><circle cx="220" cy="65" r="5" fill="silver"/></g>
+</svg>
+</div>
+</div>
+<style>@keyframes runLal{from{left:-320px;}to{left:110%;}}</style>
     <p style="color:#FFCDD2; font-size:13px; margin:0; letter-spacing:2px;">MSRTC • RATNAGIRI</p>
     <h1 style="color:white; font-size:24px; line-height:1.4; margin:12px 0;">आपले विभागीय अपराध शाखेत<br>स्वागत आहे</h1>
     <div style="width:60px; height:3px; background:white; margin:12px auto;"></div>
