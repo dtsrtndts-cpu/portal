@@ -93,11 +93,28 @@ async function showList(type){
     document.getElementById('list').scrollIntoView({behavior:'smooth'});
   }catch(e){ document.getElementById('status').innerText = "Sheet ID chukicha / Publish nahi zala"; }
 }
+function convertDigits(str){
+  var en="0123456789"; var mr="०१२३४५६७८९";
+  var o1="",o2="";
+  for(var i=0;i<str.length;i++){var ch=str[i];var a=en.indexOf(ch);var b=mr.indexOf(ch);
+  if(a!==-1){o1+=mr[a];o2+=ch;} else if(b!==-1){o1+=ch;o2+=en[b];} else{o1+=ch;o2+=ch;}}
+  return [o1,o2];
+}
+function romanToMarathi(t){
+  t=" "+t.toLowerCase()+" ";
+  var map={"patil":"पाटील","jadhav":"जाधव","shinde":"शिंदे","kadam":"कदम","more":"मोरे","pawar":"पवार","sawant":"सावंत","salvi":"साळवी","kamble":"कांबळे","gaikwad":"गायकवाड","desai":"देसाई","joshi":"जोशी","kulkarni":"कुलकर्णी","mane":"माने","chavan":"चव्हाण","ratnagiri":"रत्नागिरी","chiplun":"चिपळूण"};
+  for(var k in map){t=t.split(k).join(" "+map[k]+" ");}
+  return t;
+}
 function doSearch(){
-  var q = document.getElementById('searchBox').value.toLowerCase();
-  var cards = document.querySelectorAll('.card');
+  var raw=document.getElementById('searchBox').value.toLowerCase();
+  var marName=romanToMarathi(raw); var nums=convertDigits(raw);
+  var q1=raw; var q2=marName.toLowerCase(); var q3=nums[0].toLowerCase(); var q4=nums[1].toLowerCase();
+  var cards=document.querySelectorAll('.card');
   cards.forEach(function(c){
-    if(c.innerText.toLowerCase().includes(q)) c.style.display='block';
+    var txt=c.innerText.toLowerCase(); var tc=convertDigits(txt);
+    var all=txt+" "+tc[0]+" "+tc[1];
+    if(all.includes(q1)||all.includes(q2)||all.includes(q3)||all.includes(q4)) c.style.display='block';
     else c.style.display='none';
   });
 }
