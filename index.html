@@ -3,139 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MSRTC Default Section</title>
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#D32F2F">
+<title>MSRTC Default Section - Chakan</title>
 <style>
-.table-box{overflow-x:auto; background:#fff; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.12); border:1px solid #e0e0e0; margin:10px 0;}
-.clean-table{width:100%; border-collapse:collapse; font-size:14px; min-width:700px;}
+*{box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif;}
+body{margin:0; background:#FFF3E0; padding:10px;}
+.welcome{background:#fff; padding:18px 15px; border:2px solid #FF6B00; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.15); text-align:center; margin-bottom:12px;}
+.welcome h2{color:#B71C1C; margin:5px 0; font-size:22px;}
+.welcome p{font-weight:bold; color:#333; margin:5px 0; font-size:15px;}
+.welcome span{color:#1A237E; font-size:13px;}
+.search-box{width:100%; padding:13px; font-size:16px; border:2px solid #1A237E; border-radius:10px; outline:none; background:#fff;}
+.table-box{overflow-x:auto; background:#fff; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.12); border:1px solid #e0e0e0; margin-top:12px;}
+.clean-table{width:100%; border-collapse:collapse; font-size:14px; min-width:750px;}
 .clean-table thead th{background:#1A237E; color:white; padding:12px 10px; text-align:center;}
-.clean-table tbody td{padding:10px 8px; border-bottom:1px solid #eee; text-align:center;}
+.clean-table tbody td{padding:10px 8px; border-bottom:1px solid #eee; text-align:center; color:#333;}
 .clean-table tbody tr:nth-child(even){background:#F5F7FF;}
 .name-col{text-align:left !important; font-weight:bold; color:#1A237E;}
-.btn-view{background:#FF6B00; color:white; padding:5px 12px; border-radius:20px; text-decoration:none; font-weight:bold;}
+.btn-view{background:#FF6B00; color:white; padding:5px 14px; border-radius:20px; text-decoration:none; font-weight:bold; font-size:13px; display:inline-block;}
+.loading{text-align:center; padding:20px; font-weight:bold; color:#1A237E;}
+</style>
+</head>
 <body>
 
-<div id="welcome-screen" style="background:#FFFFFF; padding:15px; border:2px solid #FF6B00; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.15); margin:10px;">
-   <div style="position:absolute; bottom:20px; left:-340px; animation:runBus 6s linear infinite;">
-<svg width="320" height="95" viewBox="0 0 320 95">
-<!-- Body Orange Top -->
-<rect x="5" y="8" width="310" height="58" rx="14" fill="#FF6A00" stroke="black" stroke-width="2"/>
-<!-- White Bottom with Wave -->
-<path d="M5 55 Q80 68 150 58 Q230 48 315 60 L315 62 Q315 66 310 66 L10 66 Q5 66 5 60 Z" fill="white"/>
-<!-- Yellow Swoosh -->
-<path d="M5 52 Q100 62 200 52 Q260 48 315 55 L315 58 Q200 60 5 57 Z" fill="#FFD600"/>
-<!-- Windows Dark -->
-<rect x="18" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
-<rect x="58" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
-<rect x="98" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
-<rect x="138" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
-<rect x="178" y="16" width="35" height="26" rx="3" fill="#1A1A1A"/>
-<!-- Front Windshield Big -->
-<path d="M218 14 L285 14 Q305 14 308 30 L310 42 L218 42 Z" fill="#B3E5FC" stroke="black" stroke-width="1.5"/>
-<!-- MSRTC Text -->
-<text x="145" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#E65100" font-family="Arial">म. रा. मा. प. - MSRTC • E-SHIVAI</text>
-<!-- Logo Circle -->
-<circle cx="110" cy="50" r="7" fill="#FFD600" stroke="black" stroke-width="1"/>
-<!-- Wheels -->
-<g><circle cx="70" cy="72" r="14" fill="#222" stroke="white" stroke-width="1"/><circle cx="70" cy="72" r="5" fill="silver"/></g>
-<g><circle cx="250" cy="72" r="14" fill="#222" stroke="white" stroke-width="1"/><circle cx="250" cy="72" r="5" fill="silver"/></g>
-<!-- Headlight -->
-<circle cx="310" cy="58" r="4" fill="yellow" stroke="black"/>
-<!-- Number Plate -->
-<rect x="275" y="70" width="30" height="9" rx="2" fill="#FFD600" stroke="black" stroke-width="0.5"/>
-<text x="290" y="77" text-anchor="middle" font-size="6" font-weight="bold" fill="black">MH 14</text>
-</svg>
-</div>
-<style>@keyframes runBus{from{left:-340px;}to{left:110%;}}</style> <p style="color:#FFCDD2; font-size:13px; margin:0; letter-spacing:2px;">MSRTC • RATNAGIRI</p>
-    <h1 style="color:white; font-size:24px; line-height:1.4; margin:12px 0;">आपले विभागीय अपराध शाखेत<br>स्वागत आहे</h1>
-    <div style="width:60px; height:3px; background:white; margin:12px auto;"></div>
-    <p style="color:white; font-size:15px; line-height:1.6; margin:0;">विभागीय वाहतूक अधिक्षक<br>राज्य मार्ग परिवहन रत्नागिरी विभाग</p>
-    <p style="color:#FFCDD2; font-size:12px; margin-top:10px;">Pudhe janyasathi kuthehi Click kara 👆</p>
-  </div>
+<div class="welcome">
+<h2>🙏 Welcome - MSRTC Default Section 🙏</h2>
+<p>महाराष्ट्र राज्य मार्ग परिवहन महामंडळ - चाकण आगार</p>
+<span>डिफॉल्ट विभाग - माहिती पोर्टल</span>
 </div>
 
-<div class="top-head"><h2>MSRTC Default Section</h2><p>रत्नागिरी विभाग - Live Portal</p></div>
+<input id="searchBox" class="search-box" placeholder="नाव / महिना / वर्ष / रक्कम शोधा..." oninput="doSearch()">
 
-<div id="pending-section" style="padding:5px 0;">
-  <h2 style="text-align:center;color:#D32F2F;">⏳ Pending Cases</h2>
-  <p style="text-align:center;color:#666;font-size:14px;">Kuthla Vibhag baghaycha te nivda</p>
-  <div class="opt" onclick="showList('conductor')"><h3 style="color:#D32F2F;">🎫 DTS CONDUCTOR</h3></div>
-  <div class="opt" onclick="showList('driver')"><h3 style="color:#1976D2;">🚌 DTS DRIVER</h3></div>
-  <div class="opt" onclick="showList('dto-driver')"><h3 style="color:#388E3C;">🚍 DTO DRIVER</h3></div>
-  <div class="opt" onclick="showList('dpo')"><h3 style="color:#F57C00;">📋 DPO</h3></div>
-  <div class="opt" onclick="showList('dto-cond')"><h3 style="color:#7B1FA2;">🎫 DTO CONDUCTOR</h3></div>
-  <div class="opt" onclick="showList('dc')"><h3 style="color:#455A64;">👮 DC</h3></div>
-  <div class="opt" onclick="showList('admin')"><h3 style="color:#0097A7;">⚙️ ADMIN</h3></div>
-</div>
-
-<!-- SEARCH BOX - ITHHE AAHE -->
-<div style="margin:10px 15px;">
-  <input id="searchBox" onkeyup="doSearch()" placeholder="🔍 Nav / Number ne Search kara..." style="width:100%; padding:14px; border:2px solid #D32F2F; border-radius:12px; font-size:16px; outline:none;">
-  <p style="text-align:center; font-size:12px; color:#888; margin:5px 0 0;">Aadhi ek Vibhag nivda - mag Search kara</p>
-</div>
-
-<div id="list"></div>
-<div id="status" style="text-align:center;color:#666;font-size:13px;padding:10px;"></div>
-
-<div style="position:fixed;bottom:0;left:0;width:100%;background:white;padding:12px 15px 15px;box-shadow:0 -2px 10px rgba(0,0,0,0.15);z-index:1000;">
-  <a href="#pending-section" onclick="document.getElementById('pending-section').scrollIntoView({behavior:'smooth'})" style="display:block;background:#D32F2F;color:white;text-decoration:none;text-align:center;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;">Pending cases pahnyasathi yethe click kara 👇</a>
-</div>
+<div id="output"><div class="loading">Data Load Hotoy... Thamba...</div></div>
 
 <script>
-setTimeout(function(){ var w=document.getElementById('welcome-screen'); if(w) w.style.display='none'; }, 3000);
-const SHEET_ID = "1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY";
-async function showList(type){
-  let sheetName = "";
-  if(type==='conductor') sheetName="DTS COND";
-  if(type==='driver') sheetName="DTS DRIVER";
-  if(type==='dto-driver') sheetName="DTO-driver";
-  if(type==='dpo') sheetName="DPO";
-  if(type==='dto-cond') sheetName="DTO Cond";
-  if(type==='dc') sheetName="DC";
-  if(type==='admin') sheetName="Admin -other -ws";
-  document.getElementById('status').innerText = sheetName + " Loading...";
-  document.getElementById('list').innerHTML = "";
+var CSV_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv";
+
+function convertDigits(s){ return [s, s]; }
+
+async function loadData(){
   try{
-    const url = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(sheetName);
-    const res = await fetch(url);
-    const text = await res.text();
-    const rows = text.split("\n").map(r=>r.split(","));
- let html = "<div class='table-box'><table class='clean-table'><thead><tr><th>अ.क्र.</th><th style='text-align:left;'>नाव</th><th>महिना</th><th>वर्ष</th><th>डिफॉल्ट नं</th><th>रक्कम</th><th>सदर</th><th>आदेशाची प्रत</th></tr></thead><tbody>";
-rows.slice(4,104).forEach((r,i)=>{
-let c=r.map(x=>String(x).replace(/"/g,'').trim());
-html += "<tr><td>"+(i+1)+"</td><td class='name-col'>"+(c[0]||'')+"</td><td>"+(c[1]||'')+"</td><td>"+(c[2]||'')+"</td><td>"+(c[3]||'')+"</td><td><b>₹ "+(c[4]||'')+"</b></td><td>"+(c[5]||'')+"</td><td><a class='btn-view' href='"+(c[6]||'#')+"' target='_blank'>📄 बघा</a></td></tr>";
-});
-html += "</tbody></table></div>"; 
-    document.getElementById('status').innerText = sheetName + " - Purn Zala";
-    document.getElementById('list').scrollIntoView({behavior:'smooth'});
-  }catch(e){ document.getElementById('status').innerText = "Sheet ID chukicha / Publish nahi zala"; }
+    var res = await fetch(CSV_URL);
+    var text = await res.text();
+    var rows = text.split("\n").map(r=>r.split(","));
+    renderTable(rows);
+  }catch(e){
+    document.getElementById('output').innerHTML = "<div class='loading'>Data Load Zala Nahi - Sheet Public Aahe Ka Check Kara</div>";
+  }
 }
-function convertDigits(str){
-  var en="0123456789"; var mr="०१२३४५६७८९";
-  var o1="",o2="";
-  for(var i=0;i<str.length;i++){var ch=str[i];var a=en.indexOf(ch);var b=mr.indexOf(ch);
-  if(a!==-1){o1+=mr[a];o2+=ch;} else if(b!==-1){o1+=ch;o2+=en[b];} else{o1+=ch;o2+=ch;}}
-  return [o1,o2];
+
+function renderTable(rows){
+  let html = "<div class='table-box'><table class='clean-table'><thead><tr><th>अ.क्र.</th><th style='text-align:left;'>नाव</th><th>महिना</th><th>वर्ष</th><th>डिफॉल्ट नं</th><th>रक्कम</th><th>सदर</th><th>आदेशाची प्रत</th></tr></thead><tbody id='tableBody'>";
+  rows.slice(4,104).forEach((r,i)=>{
+    let c = r.map(x=>String(x||'').replace(/\"/g,'').trim());
+    if(!c[0]) return;
+    html += "<tr><td>"+(i+1)+"</td><td class='name-col'>"+c[0]+"</td><td>"+(c[1]||'')+"</td><td>"+(c[2]||'')+"</td><td>"+(c[3]||'')+"</td><td><b>₹ "+(c[4]||'')+"</b></td><td>"+(c[5]||'')+"</td><td><a class='btn-view' href='"+(c[6]||'#')+"' target='_blank'>📄 बघा</a></td></tr>";
+  });
+  html += "</tbody></table></div>";
+  document.getElementById('output').innerHTML = html;
 }
-function romanToMarathi(t){
-  t=" "+t.toLowerCase()+" ";
-  var map={"patil":"पाटील","jadhav":"जाधव","shinde":"शिंदे","kadam":"कदम","more":"मोरे","pawar":"पवार","sawant":"सावंत","salvi":"साळवी","kamble":"कांबळे","gaikwad":"गायकवाड","desai":"देसाई","joshi":"जोशी","kulkarni":"कुलकर्णी","mane":"माने","chavan":"चव्हाण","ratnagiri":"रत्नागिरी","chiplun":"चिपळूण"};
-  for(var k in map){t=t.split(k).join(" "+map[k]+" ");}
-  return t;
-}
+
 function doSearch(){
-  var raw=document.getElementById('searchBox').value.toLowerCase();
-  var marName=romanToMarathi(raw); var nums=convertDigits(raw);
-  var q1=raw; var q2=marName.toLowerCase(); var q3=nums[0].toLowerCase(); var q4=nums[1].toLowerCase();
-  var cards=document.querySelectorAll('.card');
-  cards.forEach(function(c){
-    var txt=c.innerText.toLowerCase(); var tc=convertDigits(txt);
-    var all=txt+" "+tc[0]+" "+tc[1];
-    if(all.includes(q1)||all.includes(q2)||all.includes(q3)||all.includes(q4)) c.style.display='block';
-    else c.style.display='none';
+  var q = document.getElementById('searchBox').value.toLowerCase().trim();
+  var rows = document.querySelectorAll('#tableBody tr');
+  rows.forEach(function(r){
+    var txt = r.innerText.toLowerCase();
+    r.style.display = txt.includes(q) ? '' : 'none';
   });
 }
+loadData();
 </script>
 </body>
 </html>
