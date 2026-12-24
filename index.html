@@ -48,37 +48,43 @@ body{margin:0; background:#F2F4F7; padding:10px; color:#1F2937;}
   </div>
 
   <div class="filter-bar">
-    <button class="filter-btn active" onclick="setFilter('all',this)">सर्व</button>
-    <button class="filter-btn" onclick="setFilter('cond',this)">DTS Conductor</button>
+    <button class="filter-btn" onclick="setFilter('all',this)">सर्व</button>
+    <button class="filter-btn active" onclick="setFilter('cond',this)">DTS Conductor</button>
     <button class="filter-btn" onclick="setFilter('driver',this)">DTS Driver</button>
   </div>
 
-  <input id="searchBox" class="search-box" placeholder="नाव / बिल्ला क्र. / आगार / महिना शोधा..." oninput="doSearch()">
+  <input id="searchBox" class="search-box" placeholder="🔍 नाव / बिल्ला क्र. (71940) / आगार / महिना शोधा..." oninput="doSearch()">
   <div id="output"><div class="loading">Data Load Hotoy... Thamba...</div></div>
 </div>
 
 <script>
-var CSV_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv";
-var currentFilter = 'all';
-var allRows = [];
+var COND_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv";
+var DRIVER_URL = "";
+var currentFilter = 'cond';
 
 function openPortal(){
   document.getElementById('welcomePage').style.display='none';
   document.getElementById('portalPage').style.display='block';
-  loadData();
+  loadData(COND_URL);
 }
-async function loadData(){
-  var res = await fetch(CSV_URL);
+async function loadData(url){
+  if(!url){
+    document.getElementById('output').innerHTML="<div class='loading'>DTS Driver chi Sheet Link Ajun Takli Nahi</div>";
+    return;
+  }
+  document.getElementById('output').innerHTML="<div class='loading'>Data Load Hotoy... Thamba...</div>";
+  var res = await fetch(url);
   var text = await res.text();
-  allRows = text.split("\n").map(r=>r.split(","));
-  renderTable(allRows);
+  var rows = text.split("\n").map(r=>r.split(","));
+  renderTable(rows);
 }
 function setFilter(f,btn){
   currentFilter=f;
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('searchBox').value='';
-  renderTable(allRows);
+  if(f==='driver') loadData(DRIVER_URL);
+  else loadData(COND_URL);
 }
 function renderTable(rows){
   let html="<div class='table-box'><table class='clean-table'><thead><tr><th>अ.क्र.</th><th>महिना</th><th>वर्ष</th><th>केस नं</th><th>सदर</th><th style='text-align:left;'>कर्मचाऱ्याचे नाव</th><th>बिल्ला क्र.</th><th>आगार</th><th>स्थिती</th></tr></thead><tbody id='tableBody'>";
@@ -86,20 +92,24 @@ function renderTable(rows){
   rows.slice(3,500).forEach((r)=>{
     let c=r.map(x=>String(x||'').replace(/\"/g,'').trim());
     if(!c[5]) return;
-    let full=c.join(' ').toLowerCase();
-    if(currentFilter==='cond' && !full.includes('cond') && !full.includes('वाहक')) return;
-    if(currentFilter==='driver' && !full.includes('driver') && !full.includes('चालक')) return;
     count++;
     html+="<tr><td>"+(c[0]||count)+"</td><td>"+c[1]+"</td><td>"+c[2]+"</td><td>"+c[3]+"</td><td>"+c[4]+"</td><td class='name-col'>"+c[5]+"</td><td>"+(c[6]||'')+"</td><td>"+(c[7]||'')+"</td><td>"+(c[8]||'')+"</td></tr>";
   });
   html+="</tbody></table></div>";
-  if(count===0) html="<div class='loading'>या विभागात Data नाही</div>";
+  if(count===0) html="<div class='loading'>Data नाही</div>";
   document.getElementById('output').innerHTML=html;
 }
+function normalize(txt){
+  var marathi = "०१२३४५६७८९";
+  return String(txt).toLowerCase().replace(/[०-९]/g, function(d){
+    return marathi.indexOf(d);
+  }).replace(/\s+/g,' ').trim();
+}
 function doSearch(){
-  var q=document.getElementById('searchBox').value.toLowerCase().trim();
+  var q = normalize(document.getElementById('searchBox').value);
   document.querySelectorAll('#tableBody tr').forEach(function(r){
-    r.style.display=r.innerText.toLowerCase().includes(q)?'':'none';
+    var txt = normalize(r.innerText);
+    r.style.display = txt.includes(q) ? '' : 'none';
   });
 }
 </script>
