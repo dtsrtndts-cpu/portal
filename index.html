@@ -31,7 +31,6 @@ body{margin:0; background:#F2F4F7; padding:10px; color:#1F2937;}
 </style>
 </head>
 <body>
-
 <div id="welcomePage">
   <div class="welcome-card">
     <h1>🙏</h1>
@@ -40,76 +39,58 @@ body{margin:0; background:#F2F4F7; padding:10px; color:#1F2937;}
     <button class="enter-btn" onclick="openPortal()">प्रलंबित अपराध प्रकरणे पाहण्यासाठी येथे क्लिक करा</button>
   </div>
 </div>
-
 <div id="portalPage">
   <div class="welcome">
     <h2>महाराष्ट्र राज्य मार्ग परिवहन महामंडळ रत्नागिरी विभाग</h2>
     <p>विभागीय अपराध शाखा - प्रलंबित अपराध प्रकरणे</p>
   </div>
-
   <div class="filter-bar">
     <button class="filter-btn" onclick="setFilter('all',this)">सर्व</button>
     <button class="filter-btn active" onclick="setFilter('cond',this)">DTS Conductor</button>
     <button class="filter-btn" onclick="setFilter('driver',this)">DTS Driver</button>
   </div>
-
   <input id="searchBox" class="search-box" placeholder="🔍 नाव / बिल्ला क्र. (71940) / आगार / महिना शोधा..." oninput="doSearch()">
   <div id="output"><div class="loading">Data Load Hotoy... Thamba...</div></div>
 </div>
-
 <script>
-var COND_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv";
-var DRIVER_URL = "";
-var currentFilter = 'cond';
-
+var COND_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv&gid=0";
+var DRIVER_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv&gid=1808543848";
 function openPortal(){
   document.getElementById('welcomePage').style.display='none';
   document.getElementById('portalPage').style.display='block';
   loadData(COND_URL);
 }
 async function loadData(url){
-  if(!url){
-    document.getElementById('output').innerHTML="<div class='loading'>DTS Driver chi Sheet Link Ajun Takli Nahi</div>";
-    return;
-  }
   document.getElementById('output').innerHTML="<div class='loading'>Data Load Hotoy... Thamba...</div>";
-  var res = await fetch(url);
-  var text = await res.text();
-  var rows = text.split("\n").map(r=>r.split(","));
-  renderTable(rows);
+  var res=await fetch(url); var text=await res.text();
+  renderTable(text.split("\n").map(r=>r.split(",")));
 }
 function setFilter(f,btn){
-  currentFilter=f;
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('searchBox').value='';
-  if(f==='driver') loadData(DRIVER_URL);
-  else loadData(COND_URL);
+  loadData(f==='driver'?DRIVER_URL:COND_URL);
 }
 function renderTable(rows){
   let html="<div class='table-box'><table class='clean-table'><thead><tr><th>अ.क्र.</th><th>महिना</th><th>वर्ष</th><th>केस नं</th><th>सदर</th><th style='text-align:left;'>कर्मचाऱ्याचे नाव</th><th>बिल्ला क्र.</th><th>आगार</th><th>स्थिती</th></tr></thead><tbody id='tableBody'>";
   let count=0;
-  rows.slice(3,500).forEach((r)=>{
+  rows.slice(0,500).forEach((r)=>{
     let c=r.map(x=>String(x||'').replace(/\"/g,'').trim());
     if(!c[5]) return;
     count++;
     html+="<tr><td>"+(c[0]||count)+"</td><td>"+c[1]+"</td><td>"+c[2]+"</td><td>"+c[3]+"</td><td>"+c[4]+"</td><td class='name-col'>"+c[5]+"</td><td>"+(c[6]||'')+"</td><td>"+(c[7]||'')+"</td><td>"+(c[8]||'')+"</td></tr>";
   });
   html+="</tbody></table></div>";
-  if(count===0) html="<div class='loading'>Data नाही</div>";
-  document.getElementById('output').innerHTML=html;
+  document.getElementById('output').innerHTML=count?html:"<div class='loading'>Data नाही</div>";
 }
 function normalize(txt){
-  var marathi = "०१२३४५६७८९";
-  return String(txt).toLowerCase().replace(/[०-९]/g, function(d){
-    return marathi.indexOf(d);
-  }).replace(/\s+/g,' ').trim();
+  var m="०१२३४५६७८९";
+  return String(txt).toLowerCase().replace(/[०-९]/g,d=>m.indexOf(d)).trim();
 }
 function doSearch(){
-  var q = normalize(document.getElementById('searchBox').value);
-  document.querySelectorAll('#tableBody tr').forEach(function(r){
-    var txt = normalize(r.innerText);
-    r.style.display = txt.includes(q) ? '' : 'none';
+  var q=normalize(document.getElementById('searchBox').value);
+  document.querySelectorAll('#tableBody tr').forEach(r=>{
+    r.style.display=normalize(r.innerText).includes(q)?'':'none';
   });
 }
 </script>
