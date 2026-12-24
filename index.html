@@ -3,97 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MSRTC Default Section - Chakan</title>
+<title>महाराष्ट्र राज्य मार्ग परिवहन महामंडळ रत्नागिरी विभाग</title>
 <style>
 *{box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif;}
-body{margin:0; background:#FFF3E0; padding:10px;}
-.welcome{background:#fff; padding:18px 15px; border:2px solid #FF6B00; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.15); text-align:center; margin-bottom:12px;}
-.welcome h2{color:#B71C1C; margin:5px 0; font-size:22px;}
-.welcome p{font-weight:bold; color:#333; margin:5px 0; font-size:15px;}
-.welcome span{color:#1A237E; font-size:13px;}
+body{margin:0; background:#F2F4F7; padding:10px; color:#1F2937;}
+#welcomePage{min-height:95vh; display:flex; align-items:center; justify-content:center;}
+.welcome-card{background:#FFFFFF; padding:35px 22px; border:1px solid #D9DEE7; border-top:5px solid #1E3A5F; border-radius:16px; box-shadow:0 6px 20px rgba(30,58,95,0.12); text-align:center; width:100%; max-width:500px;}
+.welcome-card h1{font-size:38px; margin:0;}
+.welcome-card h2{color:#1E3A5F; margin:12px 0; font-size:22px; line-height:1.45;}
+.welcome-card p{font-weight:bold; color:#374151; margin:14px 0 6px; font-size:17px; line-height:1.5;}
+.enter-btn{display:block; width:100%; padding:16px 14px; margin-top:20px; border:none; border-radius:10px; background:#1E3A5F; color:#fff; font-weight:bold; font-size:16px; cursor:pointer; line-height:1.5;}
+#portalPage{display:none;}
+.welcome{background:#FFFFFF; padding:18px 15px; border:1px solid #D9DEE7; border-top:5px solid #1E3A5F; border-radius:14px; box-shadow:0 4px 14px rgba(30,58,95,0.08); text-align:center; margin-bottom:12px;}
+.welcome h2{color:#1E3A5F; margin:5px 0; font-size:20px; line-height:1.4;}
+.welcome p{color:#374151; margin:6px 0 0; font-weight:bold;}
 .filter-bar{display:flex; gap:8px; margin:12px 0;}
-.filter-btn{flex:1; padding:12px 5px; border:2px solid #1A237E; background:#fff; color:#1A237E; border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer;}
-.filter-btn.active{background:#1A237E; color:#fff;}
-.search-box{width:100%; padding:13px; font-size:16px; border:2px solid #1A237E; border-radius:10px; outline:none; background:#fff;}
-.table-box{overflow-x:auto; background:#fff; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.12); border:1px solid #e0e0e0; margin-top:12px;}
-.clean-table{width:100%; border-collapse:collapse; font-size:14px; min-width:750px;}
-.clean-table thead th{background:#1A237E; color:white; padding:12px 10px; text-align:center;}
-.clean-table tbody td{padding:10px 8px; border-bottom:1px solid #eee; text-align:center; color:#333;}
-.clean-table tbody tr:nth-child(even){background:#F5F7FF;}
-.name-col{text-align:left !important; font-weight:bold; color:#1A237E;}
-.btn-view{background:#FF6B00; color:white; padding:5px 14px; border-radius:20px; text-decoration:none; font-weight:bold; font-size:13px; display:inline-block;}
-.loading{text-align:center; padding:20px; font-weight:bold; color:#1A237E;}
+.filter-btn{flex:1; padding:13px 5px; border:1px solid #CBD5E1; background:#fff; color:#1E3A5F; border-radius:10px; font-weight:bold; font-size:15px; cursor:pointer;}
+.filter-btn.active{background:#1E3A5F; color:#fff; border-color:#1E3A5F;}
+.search-box{width:100%; padding:13px; font-size:16px; border:1px solid #CBD5E1; border-radius:10px; outline:none; background:#fff;}
+.table-box{overflow-x:auto; background:#fff; border:1px solid #D9DEE7; border-radius:12px; box-shadow:0 4px 14px rgba(30,58,95,0.08); margin-top:12px;}
+.clean-table{width:100%; border-collapse:collapse; font-size:14px; min-width:900px;}
+.clean-table thead th{background:#1E3A5F; color:white; padding:12px 8px; text-align:center;}
+.clean-table tbody td{padding:9px 8px; border-bottom:1px solid #E5E7EB; text-align:center; color:#374151; background:#fff;}
+.clean-table tbody tr:nth-child(even) td{background:#F8FAFC;}
+.name-col{text-align:left !important; font-weight:bold; color:#1E3A5F;}
+.loading{text-align:center; padding:20px; font-weight:bold; color:#1E3A5F;}
 </style>
 </head>
 <body>
 
-<div class="welcome">
-<h2>🙏 Welcome - MSRTC Default Section 🙏</h2>
-<p>महाराष्ट्र राज्य मार्ग परिवहन महामंडळ - चाकण आगार</p>
-<span>डिफॉल्ट विभाग - माहिती पोर्टल</span>
+<div id="welcomePage">
+  <div class="welcome-card">
+    <h1>🙏</h1>
+    <h2>महाराष्ट्र राज्य मार्ग परिवहन महामंडळ रत्नागिरी विभाग</h2>
+    <p>आपले विभागीय अपराध शाखेत स्वागत आहे</p>
+    <button class="enter-btn" onclick="openPortal()">प्रलंबित अपराध प्रकरणे पाहण्यासाठी येथे क्लिक करा</button>
+  </div>
 </div>
 
-<div class="filter-bar">
-<button class="filter-btn active" onclick="setFilter('all',this)">सर्व</button>
-<button class="filter-btn" onclick="setFilter('cond',this)">DTS Cond</button>
-<button class="filter-btn" onclick="setFilter('driver',this)">DTS Driver</button>
+<div id="portalPage">
+  <div class="welcome">
+    <h2>महाराष्ट्र राज्य मार्ग परिवहन महामंडळ रत्नागिरी विभाग</h2>
+    <p>विभागीय अपराध शाखा - प्रलंबित अपराध प्रकरणे</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('all',this)">सर्व</button>
+    <button class="filter-btn" onclick="setFilter('cond',this)">DTS Conductor</button>
+    <button class="filter-btn" onclick="setFilter('driver',this)">DTS Driver</button>
+  </div>
+
+  <input id="searchBox" class="search-box" placeholder="नाव / बिल्ला क्र. / आगार / महिना शोधा..." oninput="doSearch()">
+  <div id="output"><div class="loading">Data Load Hotoy... Thamba...</div></div>
 </div>
-
-<input id="searchBox" class="search-box" placeholder="नाव / महिना / वर्ष / रक्कम शोधा..." oninput="doSearch()">
-
-<div id="output"><div class="loading">Data Load Hotoy... Thamba...</div></div>
 
 <script>
 var CSV_URL = "https://docs.google.com/spreadsheets/d/1Bq5ZLdQb-tTUApopnU6eOWzmIEEmTJ3Jc41zl_5oLBY/export?format=csv";
 var currentFilter = 'all';
 var allRows = [];
 
-async function loadData(){
-  try{
-    var res = await fetch(CSV_URL);
-    var text = await res.text();
-    var rows = text.split("\n").map(r=>r.split(","));
-    allRows = rows;
-    renderTable(rows);
-  }catch(e){
-    document.getElementById('output').innerHTML = "<div class='loading'>Data Load Zala Nahi</div>";
-  }
+function openPortal(){
+  document.getElementById('welcomePage').style.display='none';
+  document.getElementById('portalPage').style.display='block';
+  loadData();
 }
-
-function setFilter(f, btn){
-  currentFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('searchBox').value = '';
+async function loadData(){
+  var res = await fetch(CSV_URL);
+  var text = await res.text();
+  allRows = text.split("\n").map(r=>r.split(","));
   renderTable(allRows);
 }
-
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('searchBox').value='';
+  renderTable(allRows);
+}
 function renderTable(rows){
-  let html = "<div class='table-box'><table class='clean-table'><thead><tr><th>अ.क्र.</th><th style='text-align:left;'>नाव</th><th>महिना</th><th>वर्ष</th><th>डिफॉल्ट नं</th><th>रक्कम</th><th>सदर</th><th>आदेशाची प्रत</th></tr></thead><tbody id='tableBody'>";
-  let count = 0;
-  rows.slice(4,500).forEach((r)=>{
-    let c = r.map(x=>String(x||'').replace(/\"/g,'').trim());
-    if(!c[0]) return;
-    let fullText = c.join(' ').toLowerCase();
-    if(currentFilter==='cond' && !fullText.includes('cond') && !fullText.includes('वाहक') && !fullText.includes('conductor')) return;
-    if(currentFilter==='driver' && !fullText.includes('driver') && !fullText.includes('चालक')) return;
+  let html="<div class='table-box'><table class='clean-table'><thead><tr><th>अ.क्र.</th><th>महिना</th><th>वर्ष</th><th>केस नं</th><th>सदर</th><th style='text-align:left;'>कर्मचाऱ्याचे नाव</th><th>बिल्ला क्र.</th><th>आगार</th><th>स्थिती</th></tr></thead><tbody id='tableBody'>";
+  let count=0;
+  rows.slice(3,500).forEach((r)=>{
+    let c=r.map(x=>String(x||'').replace(/\"/g,'').trim());
+    if(!c[5]) return;
+    let full=c.join(' ').toLowerCase();
+    if(currentFilter==='cond' && !full.includes('cond') && !full.includes('वाहक')) return;
+    if(currentFilter==='driver' && !full.includes('driver') && !full.includes('चालक')) return;
     count++;
-    html += "<tr><td>"+count+"</td><td class='name-col'>"+c[0]+"</td><td>"+(c[1]||'')+"</td><td>"+(c[2]||'')+"</td><td>"+(c[3]||'')+"</td><td><b>₹ "+(c[4]||'')+"</b></td><td>"+(c[5]||'')+"</td><td><a class='btn-view' href='"+(c[6]||'#')+"' target='_blank'>📄 बघा</a></td></tr>";
+    html+="<tr><td>"+(c[0]||count)+"</td><td>"+c[1]+"</td><td>"+c[2]+"</td><td>"+c[3]+"</td><td>"+c[4]+"</td><td class='name-col'>"+c[5]+"</td><td>"+(c[6]||'')+"</td><td>"+(c[7]||'')+"</td><td>"+(c[8]||'')+"</td></tr>";
   });
-  html += "</tbody></table></div>";
-  if(count===0) html = "<div class='loading'>या विभागात Data नाही</div>";
-  document.getElementById('output').innerHTML = html;
+  html+="</tbody></table></div>";
+  if(count===0) html="<div class='loading'>या विभागात Data नाही</div>";
+  document.getElementById('output').innerHTML=html;
 }
-
 function doSearch(){
-  var q = document.getElementById('searchBox').value.toLowerCase().trim();
-  var rows = document.querySelectorAll('#tableBody tr');
-  rows.forEach(function(r){
-    var txt = r.innerText.toLowerCase();
-    r.style.display = txt.includes(q) ? '' : 'none';
+  var q=document.getElementById('searchBox').value.toLowerCase().trim();
+  document.querySelectorAll('#tableBody tr').forEach(function(r){
+    r.style.display=r.innerText.toLowerCase().includes(q)?'':'none';
   });
 }
-loadData();
 </script>
 </body>
 </html>
